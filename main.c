@@ -59,13 +59,14 @@ static char VERSION[] = "XX.YY.ZZ";
 #define TARGET_FREQ             WS2811_TARGET_FREQ
 #define GPIO_PIN                18
 #define DMA                     10
-//#define STRIP_TYPE            WS2811_STRIP_RGB		// WS2812/SK6812RGB integrated chip+leds
-#define STRIP_TYPE              WS2811_STRIP_GBR		// WS2812/SK6812RGB integrated chip+leds
+#define STRIP_TYPE            	WS2811_STRIP_RGB		// WS2812/SK6812RGB integrated chip+leds
+//#define STRIP_TYPE              WS2811_STRIP_GBR		// WS2812/SK6812RGB integrated chip+leds
 //#define STRIP_TYPE            SK6812_STRIP_RGBW		// SK6812RGBW (NOT SK6812RGB)
 
-#define WIDTH                   8
-#define HEIGHT                  8
+#define WIDTH                   1
+#define HEIGHT                  5
 #define LED_COUNT               (WIDTH * HEIGHT)
+#define BRIGHTNESS				150					// 0 - 255
 
 int width = WIDTH;
 int height = HEIGHT;
@@ -84,7 +85,7 @@ ws2811_t ledstring =
             .gpionum = GPIO_PIN,
             .count = LED_COUNT,
             .invert = 0,
-            .brightness = 255,
+            .brightness = BRIGHTNESS,
             .strip_type = STRIP_TYPE,
         },
         [1] =
@@ -118,6 +119,15 @@ void matrix_raise(void)
 {
     int x, y;
 
+	//if (height == 1){
+	//	for (x = 0; x < width; x++)
+    //    {
+    //        // This is for the 8x8 Pimoroni Unicorn-HAT where the LEDS in subsequent
+    //        // rows are arranged in opposite directions
+    //        matrix[width + x] = matrix[(1)*width + width - x - 1];
+    //    }
+	//}
+
     for (y = 0; y < (height - 1); y++)
     {
         for (x = 0; x < width; x++)
@@ -142,17 +152,17 @@ void matrix_clear(void)
     }
 }
 
-int dotspos[] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+int dotspos[] = { 0, 1, 2, 3, 4/*, 5, 6, 7*/ };
 ws2811_led_t dotcolors[] =
 {
     0x00200000,  // red
-    0x00201000,  // orange
+    //0x00201000,  // orange
     0x00202000,  // yellow
     0x00002000,  // green
     0x00002020,  // lightblue
-    0x00000020,  // blue
-    0x00100010,  // purple
-    0x00200010,  // pink
+    0x00000020//,  // blue
+    //0x00100010,  // purple
+    //0x00200010,  // pink
 };
 
 ws2811_led_t dotcolors_rgbw[] =
@@ -161,10 +171,10 @@ ws2811_led_t dotcolors_rgbw[] =
     0x10200000,  // red + W
     0x00002000,  // green
     0x10002000,  // green + W
-    0x00000020,  // blue
-    0x10000020,  // blue + W
-    0x00101010,  // white
-    0x10101010,  // white + W
+    0x00000020//,  // blue
+    //0x10000020,  // blue + W
+    //0x00101010,  // white
+    //0x10101010,  // white + W
 
 };
 
